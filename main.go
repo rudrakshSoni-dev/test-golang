@@ -1,17 +1,33 @@
 package main 
 
-import ("fmt")
+import (
+    "fmt"
+    "time"
+)
+
+func say(s string) {
+    for i:=0; i<5; i++ {
+        time.Sleep(100 * time.Millisecond)
+        fmt.Println(s)
+    }
+}
+
 
 func main() {
 
-    i, j := 42, 2701
+    go say("world")
+    say("hello")
 
-    p := &i         // point to i
-    fmt.Println(*p) // read i through the pointer
-    *p = 21        // set i through the pointer
-    fmt.Println(i)  // see the new value of i
+    // i, j := 42, 2701
 
-    p = &j         // point to j
-    *p = *p / 37   // divide j through the pointer
-    fmt.Println(j)  // see the new value of j   
+    // p := &i         // point to i
+    // fmt.Println(*p) // read i through the pointer
+    // *p = 21        // set i through the pointer
+    // fmt.Println(i)  // see the new value of i
+
+    // p = &j         // point to j
+    // *p = *p / 37   // divide j through the pointer
+    // fmt.Println(j)  // see the new value of j
+    
+    
 }
